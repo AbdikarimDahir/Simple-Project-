@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Tracker</title>
+    <title>Somaliland Community Care Hub</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Task Tracker</h1>
+      <ul id="tasks">
+        <li>Task 1</li>
+        <li>Task 2</li>
+        <li>Task 3</li>
+        <li>Task 4</li>
+        <li>Task 5</li>
+        <li>Task 6</li>
+         <li>Task 7</li>
+
+      </ul>
+    </div>
+    <header class="hero">
+      <nav class="nav">
+        <div class="brand">
+          <span class="brand-mark">SC</span>
+          <div>
+            <p class="brand-title">Somaliland Community Care Hub</p>
+            <p class="brand-subtitle">Health access awareness & service reporting</p>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <button class="ghost" data-scroll="#report">Report a need</button>
+          <button class="primary" data-scroll="#directory">Find services</button>
+        </div>
+      </nav>
+      <div class="hero-grid">
+        <div>
+          <p class="tag">Community Health Access</p>
+          <h1>
+            A simple, connected way for communities in Somaliland to share health
+            needs and discover nearby services.
+          </h1>
+          <p class="hero-copy">
+            The hub gathers local health reports from villages and districts,
+            highlights urgent needs, and connects families with trusted clinics,
+            outreach programs, and health education tips.
+          </p>
+          <div class="hero-actions">
+            <button class="primary" data-scroll="#report">Submit a report</button>
+            <button class="ghost" data-scroll="#insights">View insights</button>
+          </div>
+          <div class="trust">
+            <div>
+              <h3 id="report-count">0</h3>
+              <p>reports logged this week</p>
+            </div>
+            <div>
+              <h3 id="urgent-count">0</h3>
+              <p>urgent community alerts</p>
+            </div>
+            <div>
+              <h3 id="district-count">0</h3>
+              <p>districts represented</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h2>Today&apos;s Priority</h2>
+          <p>
+            Strengthen maternal health services in rural areas by coordinating
+            midwife outreach, emergency transport, and antenatal checkups.
+          </p>
+          <div class="priority-list">
+            <div>
+              <span>1</span>
+              <p>Map villages without nearby clinics</p>
+            </div>
+            <div>
+              <span>2</span>
+              <p>Schedule mobile clinic visits</p>
+            </div>
+            <div>
+              <span>3</span>
+              <p>Share SMS health education</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="insights">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Live community insights</p>
+            <h2>Track health needs by region</h2>
+          </div>
+          <div class="filters">
+            <select id="region-filter" aria-label="Filter by region">
+              <option value="all">All regions</option>
+            </select>
+            <select id="urgency-filter" aria-label="Filter by urgency">
+              <option value="all">All urgency levels</option>
+              <option value="urgent">Urgent</option>
+              <option value="normal">Normal</option>
+            </select>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Most reported needs</h3>
+            <ul id="top-needs" class="stat-list"></ul>
+          </div>
+          <div class="stat-card">
+            <h3>Service readiness</h3>
+            <div class="meter">
+              <div class="meter-labels">
+                <span>Critical gaps</span>
+                <span id="readiness-score">0%</span>
+              </div>
+              <div class="meter-bar">
+                <div class="meter-fill" id="readiness-bar"></div>
+              </div>
+              <p>
+                The readiness score summarizes how many reports have services
+                assigned to them.
+              </p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <h3>Education spotlight</h3>
+            <p class="tip" id="health-tip"></p>
+            <button class="ghost" id="new-tip">New tip</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="report">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Submit a community report</p>
+            <h2>Log a health need or service gap</h2>
+            <p class="section-copy">
+              Reports help local NGOs, clinics, and government teams coordinate
+              outreach. Share only non-sensitive details.
+            </p>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <form id="report-form" class="card">
+            <div class="form-row">
+              <label for="reporter">Reporter name</label>
+              <input
+                type="text"
+                id="reporter"
+                name="reporter"
+                placeholder="Ayan Mohamed"
+                maxlength="40"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <label for="district">District</label>
+              <input
+                type="text"
+                id="district"
+                name="district"
+                placeholder="Berbera"
+                maxlength="40"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <label for="region">Region</label>
+              <select id="region" name="region" required>
+                <option value="" disabled selected>Select a region</option>
+                <option>Awdal</option>
+                <option>Maroodi Jeex</option>
+                <option>Sahil</option>
+                <option>Togdheer</option>
+                <option>Sanaag</option>
+                <option>Sool</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="need">Primary need</label>
+              <input
+                type="text"
+                id="need"
+                name="need"
+                placeholder="Maternal checkups"
+                maxlength="60"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <label for="service">Closest service (if any)</label>
+              <input
+                type="text"
+                id="service"
+                name="service"
+                placeholder="Mobile clinic on Mondays"
+                maxlength="80"
+              />
+            </div>
+            <div class="form-row">
+              <label for="urgency">Urgency</label>
+              <select id="urgency" name="urgency" required>
+                <option value="normal">Normal</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="notes">Notes (optional)</label>
+              <textarea
+                id="notes"
+                name="notes"
+                placeholder="Share details about the need or transport availability."
+                maxlength="200"
+                rows="3"
+              ></textarea>
+            </div>
+            <button class="primary" type="submit">Save report</button>
+            <p class="form-helper" id="form-helper"></p>
+          </form>
+          <div class="card" id="report-list">
+            <div class="card-header">
+              <h3>Recent reports</h3>
+              <span id="report-filter-count"></span>
+            </div>
+            <div class="report-items" id="reports"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="directory">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Service directory</p>
+            <h2>Find health resources near you</h2>
+            <p class="section-copy">
+              A curated list of clinics, outreach teams, and hotlines. Add new
+              services as they become available.
+            </p>
+          </div>
+        </div>
+
+        <div class="directory-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Key services</h3>
+              <button class="ghost" id="add-service">Add sample service</button>
+            </div>
+            <ul class="service-list" id="service-list"></ul>
+          </div>
+          <div class="card">
+            <h3>Safety guidance</h3>
+            <ul class="safety-list">
+              <li>Share only general details, avoid private patient data.</li>
+              <li>Reports are stored locally on this device for privacy.</li>
+              <li>Use verified contacts before traveling long distances.</li>
+            </ul>
+            <div class="hotline">
+              <p>Emergency coordination</p>
+              <h4>112</h4>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Built to support community-led health awareness across Somaliland. Data
+        shown is for demonstration and stored in your browser only.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
